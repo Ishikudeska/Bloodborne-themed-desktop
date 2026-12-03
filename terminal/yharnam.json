@@ -1,0 +1,47 @@
+{
+  "scheme": {
+    "name": "Yharnam",
+    "background": "#0F0B0B",
+    "foreground": "#D9CDB4",
+    "cursorColor": "#C0262D",
+    "selectionBackground": "#4A1D1F",
+    "black": "#1A1414",
+    "red": "#A3262A",
+    "green": "#6F8050",
+    "yellow": "#B08A4E",
+    "blue": "#5F6E8A",
+    "purple": "#7D5A7A",
+    "cyan": "#6D8A86",
+    "white": "#C9BCA2",
+    "brightBlack": "#5A4E4A",
+    "brightRed": "#D0453F",
+    "brightGreen": "#93A36A",
+    "brightYellow": "#D6B275",
+    "brightBlue": "#8796B3",
+    "brightPurple": "#A884A3",
+    "brightCyan": "#93B0AA",
+    "brightWhite": "#EDE3CC"
+  },
+  "theme": {
+    "name": "Yharnam",
+    "tab": {
+      "background": "terminalBackground",
+      "unfocusedBackground": "#00000000",
+      "showCloseButton": "hover"
+    },
+    "tabRow": {
+      "background": "#0B0909FF",
+      "unfocusedBackground": "#0B0909FF"
+    },
+    "window": {
+      "applicationTheme": "dark",
+      "useMica": false
+    }
+  },
+  "profileDefaults": {
+    "colorScheme": "Yharnam",
+    "opacity": 92,
+    "useAcrylic": true,
+    "padding": "10"
+  }
+}

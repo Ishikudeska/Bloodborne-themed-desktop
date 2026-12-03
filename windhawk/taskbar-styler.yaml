@@ -1,0 +1,189 @@
+controlStyles:
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill:=$Iron
+  - target: Rectangle#BackgroundStroke
+    styles:
+      - Fill:=$BrassRule
+  - target: Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - CornerRadius=2
+      - Background=Transparent
+      - Background@InactivePointerOver=$HoverTint
+      - Background@InactivePressed=$PressTint
+      - Background@ActiveNormal=$ActiveTint
+      - Background@ActivePointerOver=$ActiveHoverTint
+      - Background@ActivePressed=$PressTint
+      - Background@MultiWindowNormal=Transparent
+      - Background@MultiWindowPointerOver=$HoverTint
+      - Background@MultiWindowActive=$ActiveTint
+      - Background@MultiWindowPressed=$PressTint
+      - Background@RequestingAttention=$AttentionTint
+      - Background@RequestingAttentionPointerOver=$AttentionTint
+  - target: Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - CornerRadius=2
+      - Background@InactivePointerOver=$HoverTint
+      - Background@InactivePressed=$PressTint
+      - Background@ActiveNormal=$ActiveTint
+      - Background@ActivePointerOver=$ActiveHoverTint
+      - Background@ActivePressed=$PressTint
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - Background@InactiveNormal:=<ImageBrush Stretch="Uniform" ImageSource="%YHARNAM_ASSETS%\start.png" />
+      - Background@InactivePointerOver:=<ImageBrush Stretch="Uniform" ImageSource="%YHARNAM_ASSETS%\start-hover.png" />
+      - Background@InactivePressed:=<ImageBrush Stretch="Uniform" ImageSource="%YHARNAM_ASSETS%\start-active.png" />
+      - Background@ActiveNormal:=<ImageBrush Stretch="Uniform" ImageSource="%YHARNAM_ASSETS%\start-active.png" />
+      - Background@ActivePointerOver:=<ImageBrush Stretch="Uniform" ImageSource="%YHARNAM_ASSETS%\start-active.png" />
+      - Background@ActivePressed:=<ImageBrush Stretch="Uniform" ImageSource="%YHARNAM_ASSETS%\start-active.png" />
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon
+    styles:
+      - Visibility=Collapsed
+  - target: Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator
+    styles:
+      - Fill=$BloodDim
+      - Fill@ActiveRunningIndicator=$Blood
+      - Fill@RequestingAttentionRunningIndicator=$Brass
+      - Height=2
+      - RadiusX=0
+      - RadiusY=0
+      - Width=8
+      - Width@ActiveRunningIndicator=20
+  - target: Border#MultiWindowElement
+    styles:
+      - Background=#14D9CDB4
+  - target: Rectangle#DeterminateProgressBarIndicator
+    styles:
+      - Fill=$Blood
+  - target: Rectangle#IndeterminateProgressBarIndicator, Rectangle#IndeterminateProgressBarIndicator2
+    styles:
+      - Fill=$Blood
+  - target: Rectangle#ProgressBarTrack
+    styles:
+      - Fill=#33D9CDB4
+  - target: TextBlock#TimeInnerTextBlock
+    styles:
+      - FontFamily=Cinzel
+      - FontWeight=SemiBold
+      - CharacterSpacing=40
+      - Foreground=$Bone
+  - target: TextBlock#DateInnerTextBlock
+    styles:
+      - FontFamily=Libre Baskerville
+      - FontStyle=Italic
+      - Foreground=$Brass
+  - target: SystemTray.AdaptiveTextBlock#Base > TextBlock#InnerTextBlock
+    styles:
+      - Foreground=$Bone
+  - target: SystemTray.AdaptiveTextBlock#LanguageInnerTextBlock > TextBlock#InnerTextBlock
+    styles:
+      - FontFamily=Cinzel
+      - Foreground=$Bone
+  - target: TextBlock#LabelControl
+    styles:
+      - FontFamily=Libre Baskerville
+      - Foreground=$Bone
+  - target: SystemTray.OmniButton > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - CornerRadius=2
+      - Background@PointerOver=$HoverTint
+      - Background@Pressed=$PressTint
+      - Background@Checked=$ActiveTint
+      - Background@CheckedPointerOver=$ActiveHoverTint
+      - Background@CheckedPressed=$PressTint
+  - target: SystemTray.NotifyIconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.IconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.ChevronIconView > Grid#ContainerGrid@ > Border#BackgroundBorder
+    styles:
+      - CornerRadius=2
+      - Background@PointerOver=$HoverTint
+      - Background@Pressed=$PressTint
+      - Background@CheckedNormal=$ActiveTint
+      - Background@CheckedPointerOver=$ActiveHoverTint
+      - Background@CheckedPressed=$PressTint
+  - target: Grid#ContainerGrid@ > Rectangle#ShowDesktopPipe
+    styles:
+      - Fill@PointerOver=$Blood
+  - target: Border#OverflowFlyoutBackgroundBorder
+    styles:
+      - Background:=$Panel
+      - BorderBrush=$BrassDim
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill=Transparent
+  - target: Border#HoverFlyoutBackground
+    styles:
+      - Background:=$Panel
+      - BorderBrush=$BrassDim
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: Taskbar.TaskItemThumbnailView > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - CornerRadius=3
+      - Background@PointerOver=$HoverTint
+  - target: TextBlock#DisplayNameTextBlock
+    styles:
+      - FontFamily=Libre Baskerville
+      - Foreground=$Bone
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=4
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background:=$Panel
+      - BorderBrush=$BrassDim
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background:=$Panel
+      - BorderBrush=$BrassDim
+      - BorderThickness=1
+      - CornerRadius=3
+      - Foreground=$Bone
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement
+    styles:
+      - Background=Transparent
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
+    styles:
+      - Background:=$Panel
+  - target: TextBlock#DisplayName
+    styles:
+      - FontFamily=Libre Baskerville
+      - Foreground=$Bone
+  - target: Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer
+    styles:
+      - Background=#C0070505
+  - target: Border#VirtualDesktopBarBackground
+    styles:
+      - Background:=$Panel
+      - BorderBrush=$BrassDim
+      - BorderThickness=1
+  - target: Grid#ConfirmatorMainGrid
+    styles:
+      - Background:=$Panel
+      - BorderBrush=$BrassDim
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: TextBlock#volumeLevelText
+    styles:
+      - FontFamily=Cinzel
+      - Foreground=$Bone
+styleConstants:
+  - // Yharnam palette. Change a value here and every style that uses it follows.
+  - Bone=#D9CDB4
+  - Brass=#A8875A
+  - BrassDim=#73A8875A
+  - Blood=#C0262D
+  - BloodDim=#CC7A2328
+  - HoverTint=#1FA8875A
+  - PressTint=#40B3242B
+  - ActiveTint=#2EB3242B
+  - ActiveHoverTint=#40B3242B
+  - AttentionTint=#33A8875A
+  - // Taskbar body - near-opaque dark iron, slightly warmer at the top.
+  - Iron=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#F2181213" Offset="0" /><GradientStop Color="#F7080606" Offset="1" /></LinearGradientBrush>
+  - // Top edge - a brass hairline that fades out toward both ends of the screen.
+  - BrassRule=<LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5"><GradientStop Color="#00A8875A" Offset="0" /><GradientStop Color="#B3A8875A" Offset="0.5" /><GradientStop Color="#00A8875A" Offset="1" /></LinearGradientBrush>
+  - // Flyouts, menus, tooltips, thumbnails, Alt+Tab.
+  - Panel=<AcrylicBrush TintColor="#0E0A0A" TintOpacity="0.9" FallbackColor="#140F0F" />

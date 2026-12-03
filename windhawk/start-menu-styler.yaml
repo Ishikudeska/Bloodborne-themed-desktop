@@ -1,0 +1,46 @@
+controlStyles:
+  - target: Border#AcrylicBorder
+    styles:
+      - Background:=<AcrylicBrush BackgroundSource="Backdrop" TintColor="#0E0A0A" TintOpacity="0.88" FallbackColor="#140F0F" />
+      - BorderBrush=#73A8875A
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: Border#AcrylicOverlay
+    styles:
+      - Visibility=Collapsed
+  - target: Border#StartDropShadow, Border#RootGridDropShadow, Border#DropShadow
+    styles:
+      - CornerRadius=4
+  - target: TextBlock
+    styles:
+      - FontFamily=Libre Baskerville
+      - Foreground=#D9CDB4
+  - target: FontIcon > Grid > TextBlock
+    styles:
+      - FontFamily=Segoe Fluent Icons
+  - target: Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder
+    styles:
+      - CornerRadius=2
+      - Background@PointerOver=#1FA8875A
+      - BorderBrush@PointerOver=#40A8875A
+      - Background@Pressed=#40B3242B
+      - BorderBrush@Pressed=#66B3242B
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=4
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background:=<AcrylicBrush TintColor="#0E0A0A" TintOpacity="0.9" FallbackColor="#140F0F" />
+      - BorderBrush=#73A8875A
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background:=<AcrylicBrush TintColor="#0E0A0A" TintOpacity="0.9" FallbackColor="#140F0F" />
+      - BorderBrush=#73A8875A
+      - BorderThickness=1
+      - CornerRadius=3
+      - Foreground=#D9CDB4
+  - target: Microsoft.UI.Xaml.Controls.PipsPager#PinnedListPipsPager
+    styles:
+      - Opacity=0.6

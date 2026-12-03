@@ -1,0 +1,71 @@
+controlStyles:
+  - target: Grid#NotificationCenterGrid, Grid#CalendarCenterGrid, Grid#ControlCenterRegion, Grid#MediaTransportControlsRegion
+    styles:
+      - Background:=<AcrylicBrush TintColor="#0E0A0A" TintOpacity="0.88" FallbackColor="#140F0F" />
+      - BorderBrush=#73A8875A
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: Border#CalendarHeaderMinimizedOverlay, ScrollViewer#CalendarControlScrollViewer, Grid#FocusGrid
+    styles:
+      - Background=Transparent
+  - target: Grid#L1Grid > Border
+    styles:
+      - Background=Transparent
+  - target: Grid#MediaTransportControlsRoot
+    styles:
+      - Background=Transparent
+  - target: Border#ItemOpaquePlating
+    styles:
+      - Background=#E6181213
+      - BorderBrush=#40A8875A
+      - BorderThickness=1
+      - CornerRadius=3
+  - target: ActionCenter.FlexibleItemView
+    styles:
+      - CornerRadius=3
+  - target: Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2
+    styles:
+      - Background:=<AcrylicBrush TintColor="#0E0A0A" TintOpacity="0.9" FallbackColor="#140F0F" />
+      - BorderBrush=#73A8875A
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: TextBlock#SenderName
+    styles:
+      - FontFamily=Cinzel
+      - Foreground=#A8875A
+  - target: TextBlock#NoNotificationsTextBlock
+    styles:
+      - FontFamily=Libre Baskerville
+      - FontStyle=Italic
+      - Foreground=#8C8070
+  - target: StackPanel#PrimaryAndSecondaryTextContainer > TextBlock#TitleText
+    styles:
+      - FontFamily=Libre Baskerville
+      - Foreground=#D9CDB4
+  - target: StackPanel#PrimaryAndSecondaryTextContainer > TextBlock#SubtitleText
+    styles:
+      - FontFamily=Libre Baskerville
+      - FontStyle=Italic
+      - Foreground=#A8875A
+  - target: Grid#HorizontalTemplate > Rectangle#HorizontalDecreaseRect
+    styles:
+      - Fill=#C0262D
+  - target: Border#JumpListRestyledAcrylic
+    styles:
+      - Background:=<AcrylicBrush TintColor="#0E0A0A" TintOpacity="0.9" FallbackColor="#140F0F" />
+      - BorderBrush=#73A8875A
+      - BorderThickness=1
+      - CornerRadius=4
+  - target: JumpViewUI.JumpListListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder, JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder
+    styles:
+      - CornerRadius=2
+      - Background@PointerOver=#1FA8875A
+      - Background@Pressed=#40B3242B
+  - target: TextBlock#HeadingTextBlock
+    styles:
+      - FontFamily=Cinzel
+      - Foreground=#A8875A
+  - target: TextBlock#DisplayNameTextBlock
+    styles:
+      - FontFamily=Libre Baskerville
+      - Foreground=#D9CDB4
