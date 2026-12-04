@@ -76,13 +76,15 @@ if (-not $SkipFonts) {
     New-Item -ItemType Directory -Force -Path $userFonts | Out-Null
     $fontKey = 'Software\Microsoft\Windows NT\CurrentVersion\Fonts'
     foreach ($src in $YharnamFonts.Keys) {
+        # Fonts that can't be redistributed (like flesh and blood) are only installed if you put them in fonts\.
+        if (-not (Test-Path -LiteralPath (Join-Path $Root "fonts\$src"))) { continue }
         $target = Join-Path $userFonts $YharnamFonts[$src][0]
         Copy-Item -LiteralPath (Join-Path $Root "fonts\$src") -Destination $target -Force
         Set-RegValue $fontKey $YharnamFonts[$src][1] $target ([Microsoft.Win32.RegistryValueKind]::String)
         [void][Yharnam.Native]::AddFontResource($target)
     }
     Send-Broadcast 0x1D $null   # WM_FONTCHANGE
-    Write-Info 'Cinzel, Cinzel Decorative, Cormorant Garamond, Libre Baskerville'
+    Write-Info ('Installed: ' + ((@($YharnamFonts.Keys) | Where-Object { Test-Path -LiteralPath (Join-Path $Root "fonts\$_") }) -join ', '))
 }
 
 # ------------------------------------------------------------------ assets
@@ -171,7 +173,15 @@ if (-not $SkipRainmeter) {
         }
         $skinFonts = Join-Path $dest '@Resources\Fonts'
         New-Item -ItemType Directory -Force -Path $skinFonts | Out-Null
-        foreach ($f in $YharnamFonts.Keys) { Copy-Item -LiteralPath (Join-Path $Root "fonts\$f") -Destination (Join-Path $skinFonts $YharnamFonts[$f][0]) -Force }
+        foreach ($f in $YharnamFonts.Keys) { if (-not (Test-Path -LiteralPath (Join-Path $Root "fonts\$f"))) { continue }; Copy-Item -LiteralPath (Join-Path $Root "fonts\$f") -Destination (Join-Path $skinFonts $YharnamFonts[$f][0]) -Force }
+
+        # Where YharnamHelper.ps1 writes; created up front so the widgets find it on first load.
+        $dataDir = Join-Path $RainmeterData 'YharnamData'
+        New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
+        $nowPlaying = Join-Path $dataDir 'nowplaying.txt'
+        if (-not (Test-Path -LiteralPath $nowPlaying)) { [IO.File]::WriteAllText($nowPlaying, "None`n`n`n`n", $Utf8NoBom) }
+        $echoes = Join-Path $dataDir 'echoes.txt'
+        if (-not (Test-Path -LiteralPath $echoes)) { [IO.File]::WriteAllText($echoes, "0`n0`nidle", $Utf8NoBom) }
 
         $layoutDir = Join-Path $RainmeterData 'Layouts\Yharnam'
         New-Item -ItemType Directory -Force -Path $layoutDir | Out-Null
@@ -185,7 +195,7 @@ if (-not $SkipRainmeter) {
         Start-Sleep -Seconds 3
         & $RainmeterExe '!LoadLayout' 'Yharnam'
         Write-Info "Skins in $dest"
-        Write-Info 'Loaded layout: Hunter Status, Paleblood Moon, Hunter''s Dream, Echoes, Hunter''s Clock, Whispers'
+        Write-Info 'Loaded layout: Hunter Status, Echoes, Hunter''s Dream, Hunter''s Clock, Whispers'
     }
 }
 
@@ -204,19 +214,19 @@ if (-not $SkipFlowLauncher) {
         Backup-FileOnce $FlowSettings
         $s = if (Test-Path -LiteralPath $FlowSettings) { Get-Content -LiteralPath $FlowSettings -Raw | ConvertFrom-Json } else { [pscustomobject]@{} }
         Set-JsonProperty $s 'Theme' 'Yharnam'
-        Set-JsonProperty $s 'QueryBoxFont' 'Libre Baskerville'
+        Set-JsonProperty $s 'QueryBoxFont' 'fleshandblood'
         Set-JsonProperty $s 'QueryBoxFontStyle' 'Normal'
-        Set-JsonProperty $s 'QueryBoxFontWeight' 'Normal'
+        Set-JsonProperty $s 'QueryBoxFontWeight' 'Medium'
         Set-JsonProperty $s 'QueryBoxFontStretch' 'Normal'
         Set-JsonProperty $s 'QueryBoxFontSize' 20
-        Set-JsonProperty $s 'ResultFont' 'Libre Baskerville'
+        Set-JsonProperty $s 'ResultFont' 'fleshandblood'
         Set-JsonProperty $s 'ResultFontStyle' 'Normal'
-        Set-JsonProperty $s 'ResultFontWeight' 'Normal'
+        Set-JsonProperty $s 'ResultFontWeight' 'Medium'
         Set-JsonProperty $s 'ResultFontStretch' 'Normal'
         Set-JsonProperty $s 'ResultItemFontSize' 15
-        Set-JsonProperty $s 'ResultSubFont' 'Libre Baskerville'
-        Set-JsonProperty $s 'ResultSubFontStyle' 'Italic'
-        Set-JsonProperty $s 'ResultSubFontWeight' 'Normal'
+        Set-JsonProperty $s 'ResultSubFont' 'fleshandblood'
+        Set-JsonProperty $s 'ResultSubFontStyle' 'Normal'
+        Set-JsonProperty $s 'ResultSubFontWeight' 'Medium'
         Set-JsonProperty $s 'ResultSubFontStretch' 'Normal'
         Set-JsonProperty $s 'ResultSubItemFontSize' 12
         Set-JsonProperty $s 'ShowPlaceholder' $true

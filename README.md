@@ -1,10 +1,11 @@
 # Yharnam: a Bloodborne-inspired Windows 11 rice
 
-Dark iron, old brass, dried blood, and a moon that turns red when it's full. This covers the taskbar,
+Dark iron, old brass, dried blood, and blood echoes earned by the hour. This covers the taskbar,
 Start menu, notification center, desktop widgets, launcher, terminal, cursors, fonts and accent colors.
 Your wallpapers stay as they are.
 
-All artwork (the Start emblem, cursors and widget graphics) is drawn from code in this repo. No game assets are used.
+All artwork (the Start emblem, cursors and widget graphics) is drawn from code in this repo. No game assets are
+included, but you can drop in your own icons (see Customize).
 
 ## Install
 
@@ -18,7 +19,7 @@ The script:
 | --- | --- |
 | Backup | Saves your current colors, cursors, Terminal and Flow Launcher settings to `%LOCALAPPDATA%\Yharnam\backup\original`. This only happens on the first run. |
 | Apps | Uses winget to install **Windhawk**, **Rainmeter** and **Flow Launcher** if they're missing. Accept the UAC prompts. |
-| Fonts | Installs Cinzel, Cinzel Decorative, Cormorant Garamond and Libre Baskerville for your user only. |
+| Fonts | Installs the fonts in `fonts\` for your user only. The rice uses **flesh and blood** by JoannaVu, which is free for personal use and so isn't included. Download it from [FontSpace](https://www.fontspace.com/flesh-and-blood-font-f42504) into `fonts\` before installing. |
 | Cursors | Applies the Yharnam cursor scheme: 17 cursors, including animated busy cursors. |
 | Colors | Turns on dark mode and sets a blood-red accent. Focused title bars and borders turn deep red; unfocused ones turn dark iron. |
 | Widgets | Copies the Rainmeter suite to `Documents\Rainmeter\Skins\Yharnam` and loads the layout. |
@@ -48,8 +49,8 @@ command does) rather than from `windhawk\` in this repo.
 ## What you get
 
 **Taskbar.** Near-black iron, with a brass hairline along the top edge that fades toward the screen edges.
-The running-app indicator is blood red, wider for the active window. The clock uses Cinzel, the date
-uses italic Baskerville, and the Start button becomes a crescent-moon-and-blood-drop emblem. Thumbnails,
+The running-app indicator is blood red, wider for the active window. All text uses the gothic *flesh and blood* typeface,
+and the Start button becomes a crescent-moon-and-blood-drop emblem. Thumbnails,
 tooltips, context menus, Alt+Tab, the volume popup and Task view all get the same dark panels with brass edges.
 
 **Start menu and notification center.** The same panels and fonts, with blood-red hover and press states.
@@ -59,10 +60,9 @@ Jump lists, toasts and media controls are themed too.
 
 | Widget | Shows |
 | --- | --- |
-| **Hunter Status** (top left) | A HUD-style readout. **Health** is free RAM, and an orange "rally" trail shows memory you just lost before it drains away. **Stamina** is CPU headroom. **Blood Vials** is free GB on C:. **Quicksilver** is GPU load. Hover over any item for an explanation. |
-| **Paleblood Moon** (top right) | Tonight's real moon phase, drawn live, plus the days until it's full. At the full moon it turns into the **Blood Moon**. |
+| **Hunter Status** (top left) | A HUD-style readout. **Health** is free RAM, and an orange "rally" trail shows memory you just lost before it drains away. **Stamina** is CPU headroom. Each bar has a light at the end of the fill and a small light marking its maximum. **Blood Vials** (free GB on C:) and **Quicksilver** (GPU load) sit in tiles like the game's quick items. Beside them, the **item box** shows the cover and title of whatever is playing (Spotify, browsers, anything in the Windows volume flyout). Click it to play or pause, and scroll for next or previous. Hover over any item for an explanation. |
 | **Hunter's Dream** (right) | A launcher styled like an in-game menu: Byrgenwerth (Zen), Workshop (VS Code), Lantern (Terminal), Archives (Files), The Hunt (Steam), Choir (Spotify), Messengers (Discord). |
-| **Echoes** (bottom right) | **Blood Echoes** is the kilobytes you've downloaded; middle-click to drop them (reset). **Insight** is hours of uptime. |
+| **Echoes** (top right) | **Blood Echoes** is your time at the desk: one echo per second while you're using the PC. 5 minutes without keyboard or mouse input pauses the count; sleep, restart or shutdown is death, and the echoes are lost. Middle-click to drop them yourself. **Insight** is hours since Windows started. |
 | **Hunter's Clock** (bottom left) | The time, a date line like *"Thursday, the Third of December"*, and the phase of the hunt: Daybreak, Evening, Night, then Blood Moon after 10 pm. |
 | **Whispers** (under the clock) | A quote from the game every 15 minutes. Click it for another. |
 
@@ -79,14 +79,23 @@ Jump lists, toasts and media controls are themed too.
 
 | To change | Edit |
 | --- | --- |
-| Launcher apps, 12/24-hour clock, hemisphere, quote interval, vial drive | `Documents\Rainmeter\Skins\Yharnam\@Resources\Variables.inc`. Then right-click a widget and choose **Refresh skin**. |
+| Launcher apps, 12/24-hour clock, idle time before echoes pause (`IdleMinutes`), quote interval, vial drive | `Documents\Rainmeter\Skins\Yharnam\@Resources\Variables.inc`. Then right-click a widget and choose **Refresh skin**. |
 | Quotes | `...\@Resources\Whispers.txt`, one per line |
+| HUD icons and bar textures | Put your own PNGs in `...\@Resources\Images` (right-click Hunter Status, then **Open the custom images folder**). Icons: `vial.png`, `bullet.png`, `insight.png`, `echoes.png`. Bars: `health.png`, `rally.png`, `health-back.png`, `stamina.png`, `stamina-back.png`. Item box background: `item-back.png`. Then refresh the widget. Delete a file to go back to the drawn version. In `Variables.inc`, `HealthWidth/HealthHeight/StaminaWidth/StaminaHeight` set the fill sizes, `HealthPadX/Y` and `StaminaPadX/Y` set the frame thickness so a frame image's opening lines up with the fill, and `HideTipGlow=1` turns off the light at the end of each bar. These images are gitignored; keep them out of anything you share. |
 | Widget positions | Drag them, or edit `rainmeter\Layouts\Yharnam\Rainmeter.ini` (set for a 1920×1080 primary monitor) |
 | Taskbar colors | The `styleConstants` at the bottom of the taskbar style in Windhawk (`Blood`, `Brass`, `Bone`, `Iron`...) |
 | Windows Start logo back | Delete the two `StartButton` entries from the taskbar style |
 | Cursors / emblem artwork | Edit `tools\build-assets.ps1`, run it, then re-run `install.ps1 -SkipApps` |
 
 Reinstalling keeps your edited `Variables.inc` and `Whispers.txt`.
+
+**Fonts.** Everything uses *flesh and blood* (one weight, Medium). It has letters, digits, comma and period only. Windows draws any other character (colons, apostrophes, hyphens, symbols) from a fallback font, and the clock draws its colon in Georgia. To use a different font, change `FontDisplay/FontBody/FontText` and `FontWeight` in `Variables.inc`, the `FontFamily` lines in the Windhawk styles, and the fonts in Flow Launcher's settings. Windows Terminal keeps a monospace font, because a proportional font breaks its column alignment.
+
+The item box and the blood echoes get their data from a small hidden PowerShell helper (`@Resources\Scripts\YharnamHelper.ps1`, about 100 MB of memory).
+One copy runs while the Hunter Status or Echoes widget is loaded. It exits when Rainmeter closes and only writes to `%APPDATA%\Rainmeter\YharnamData`.
+Set `HideNowPlaying=1` in `Variables.inc` to hide the box. The helper keeps running for the echoes while the Echoes widget is loaded.
+
+The **Paleblood Moon** widget (the real moon phase, which turns to blood when full) is no longer in the default layout but still installed. Load it from the Rainmeter tray icon under Skins > Yharnam > Moon.
 
 **Palette**
 
@@ -120,8 +129,7 @@ Then disable the three styler mods in Windhawk. The apps stay installed until yo
 
 ## Credits
 
-- Fonts: [Cinzel](https://fonts.google.com/specimen/Cinzel), [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond),
-  [Libre Baskerville](https://fonts.google.com/specimen/Libre+Baskerville), all under the SIL Open Font License (see `fonts\licenses`).
+- Font: [flesh and blood](https://www.fontspace.com/flesh-and-blood-font-f42504) by JoannaVu, free for personal use. Commercial licensing goes through the designer. It is not redistributed here.
 - Taskbar, Start and notification styling run on the [Windhawk](https://windhawk.net) styler mods.
 - Quotes in `Whispers.txt` are short lines from *Bloodborne* (FromSoftware / Sony Interactive Entertainment).
   This is an unofficial fan theme for personal use.

@@ -63,25 +63,27 @@ controlStyles:
       - Fill=#33D9CDB4
   - target: TextBlock#TimeInnerTextBlock
     styles:
-      - FontFamily=Cinzel
-      - FontWeight=SemiBold
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - CharacterSpacing=40
       - Foreground=$Bone
   - target: TextBlock#DateInnerTextBlock
     styles:
-      - FontFamily=Libre Baskerville
-      - FontStyle=Italic
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=$Brass
   - target: SystemTray.AdaptiveTextBlock#Base > TextBlock#InnerTextBlock
     styles:
       - Foreground=$Bone
   - target: SystemTray.AdaptiveTextBlock#LanguageInnerTextBlock > TextBlock#InnerTextBlock
     styles:
-      - FontFamily=Cinzel
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=$Bone
   - target: TextBlock#LabelControl
     styles:
-      - FontFamily=Libre Baskerville
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=$Bone
   - target: SystemTray.OmniButton > Grid@CommonStates > Border#BackgroundBorder
     styles:
@@ -123,7 +125,8 @@ controlStyles:
       - Background@PointerOver=$HoverTint
   - target: TextBlock#DisplayNameTextBlock
     styles:
-      - FontFamily=Libre Baskerville
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=$Bone
   - target: MenuFlyoutPresenter
     styles:
@@ -149,7 +152,8 @@ controlStyles:
       - Background:=$Panel
   - target: TextBlock#DisplayName
     styles:
-      - FontFamily=Libre Baskerville
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=$Bone
   - target: Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer
     styles:
@@ -167,7 +171,8 @@ controlStyles:
       - CornerRadius=4
   - target: TextBlock#volumeLevelText
     styles:
-      - FontFamily=Cinzel
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=$Bone
 styleConstants:
   - // Yharnam palette. Change a value here and every style that uses it follows.

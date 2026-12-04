@@ -1,0 +1,28 @@
+Drop PNG files here with these exact names and the widgets will use them instead of the drawn versions.
+Use any you like and leave out the rest. Then right-click the widget > Refresh skin.
+Delete a file to go back to the drawn version.
+
+Hunter Status - icons (scaled to fit, keeping their shape; transparent backgrounds look best)
+  vial.png            Blood Vials
+  bullet.png          Quicksilver Bullets
+
+Hunter Status - bars (stretched to the bar size)
+  health.png          health fill; revealed left to right as health changes, like the game
+  rally.png           the orange "rally" portion behind the health fill
+  health-back.png     the empty bar / frame behind the health bar
+  stamina.png         stamina fill
+  stamina-back.png    the empty bar / frame behind the stamina bar
+
+  Bar sizes are HealthWidth, HealthHeight, StaminaWidth, StaminaHeight in Variables.inc.
+  The default heights (8 and 5 px) are thin; textures usually look better at around 12 and 8.
+
+Hunter Status - item box (now playing)
+  item-back.png       the background inside the frame, behind the cover (stretched to 86 x 99)
+  item-frame.png      the frame on top: scrollwork, top and bottom rules (stretched to 88 x 115).
+                      Use a transparent background; the picture opening runs from y=15 to y=114.
+
+Echoes - icons
+  insight.png         Insight eye
+  echoes.png          Blood Echoes icon
+
+These images stay on your machine. If you share this rice, leave them out: game art belongs to its owners.

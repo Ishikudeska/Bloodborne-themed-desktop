@@ -13,11 +13,13 @@ controlStyles:
       - CornerRadius=4
   - target: TextBlock
     styles:
-      - FontFamily=Libre Baskerville
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=#D9CDB4
   - target: FontIcon > Grid > TextBlock
     styles:
       - FontFamily=Segoe Fluent Icons
+      - FontWeight=Normal
   - target: Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder
     styles:
       - CornerRadius=2

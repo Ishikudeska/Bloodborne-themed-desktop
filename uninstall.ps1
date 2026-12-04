@@ -66,7 +66,7 @@ if ((Test-Path -LiteralPath $RainmeterExe) -and (Get-Process -Name Rainmeter -Er
 if ($Purge) {
     Write-Step 'Deleting Yharnam files'
     $skin = Join-Path (Get-RainmeterSkinsPath) 'Yharnam'
-    $targets = @($skin, (Join-Path $RainmeterData 'Layouts\Yharnam'), (Join-Path $FlowData 'Themes\Yharnam.xaml'))
+    $targets = @($skin, (Join-Path $RainmeterData 'Layouts\Yharnam'), (Join-Path $RainmeterData 'YharnamData'), (Join-Path $FlowData 'Themes\Yharnam.xaml'))
     foreach ($t in $targets) { if (Test-Path -LiteralPath $t) { Remove-Item -LiteralPath $t -Recurse -Force; Write-Info "Deleted $t" } }
 
     $userFonts = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'

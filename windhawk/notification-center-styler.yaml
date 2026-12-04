@@ -31,21 +31,23 @@ controlStyles:
       - CornerRadius=4
   - target: TextBlock#SenderName
     styles:
-      - FontFamily=Cinzel
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=#A8875A
   - target: TextBlock#NoNotificationsTextBlock
     styles:
-      - FontFamily=Libre Baskerville
-      - FontStyle=Italic
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=#8C8070
   - target: StackPanel#PrimaryAndSecondaryTextContainer > TextBlock#TitleText
     styles:
-      - FontFamily=Libre Baskerville
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=#D9CDB4
   - target: StackPanel#PrimaryAndSecondaryTextContainer > TextBlock#SubtitleText
     styles:
-      - FontFamily=Libre Baskerville
-      - FontStyle=Italic
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=#A8875A
   - target: Grid#HorizontalTemplate > Rectangle#HorizontalDecreaseRect
     styles:
@@ -63,9 +65,11 @@ controlStyles:
       - Background@Pressed=#40B3242B
   - target: TextBlock#HeadingTextBlock
     styles:
-      - FontFamily=Cinzel
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=#A8875A
   - target: TextBlock#DisplayNameTextBlock
     styles:
-      - FontFamily=Libre Baskerville
+      - FontFamily=fleshandblood
+      - FontWeight=Medium
       - Foreground=#D9CDB4

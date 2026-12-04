@@ -19,7 +19,10 @@ $FlowSettings  = Join-Path $FlowData 'Settings\Settings.json'
 $YharnamConfigs = 'Status', 'Moon', 'Workshop', 'Echoes', 'Clock', 'Whispers'
 
 # Font file in fonts\ -> installed file name and registry display name.
+# Only files present in fonts\ are installed; the rest are listed so uninstall -Purge removes earlier installs.
 $YharnamFonts = [ordered]@{
+    'Fleshandblood-MVA5x.ttf'            = @('Fleshandblood-MVA5x.ttf', 'fleshandblood (TrueType)')
+    'BIZUDPMincho-Bold.ttf'              = @('BIZUDPMincho-Bold.ttf', 'BIZ UDPMincho Bold (TrueType)')
     'Cinzel[wght].ttf'                   = @('Cinzel-VF.ttf', 'Cinzel (TrueType)')
     'CinzelDecorative-Regular.ttf'       = @('CinzelDecorative-Regular.ttf', 'Cinzel Decorative Regular (TrueType)')
     'CinzelDecorative-Bold.ttf'          = @('CinzelDecorative-Bold.ttf', 'Cinzel Decorative Bold (TrueType)')

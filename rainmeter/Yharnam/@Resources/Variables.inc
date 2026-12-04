@@ -22,15 +22,25 @@ Moon=236,230,214
 BloodMoon=200,64,54
 
 ; ---- Fonts (shipped in @Resources\Fonts and loaded automatically) ----
-FontDisplay=Cinzel
-FontBody=Cormorant Garamond
-FontText=Libre Baskerville
+; "flesh and blood" by JoannaVu (free for personal use; get it from
+; https://www.fontspace.com/flesh-and-blood-font-f42504). It has one weight,
+; Medium (500); a heavier FontWeight would be faked by Windows. It has no
+; colon, apostrophe, hyphen or symbols, so Windows draws those from another font.
+FontDisplay=fleshandblood
+FontBody=fleshandblood
+FontText=fleshandblood
+FontWeight=500
 
 ; ---- Hunter's Clock --------------------------------------------------
 ; 1 = 24-hour clock, 0 = 12-hour clock
 Use24Hour=0
 
-; ---- Paleblood Moon --------------------------------------------------
+; ---- Echoes ----------------------------------------------------------
+; Blood Echoes count your time at the desk. This many minutes without
+; keyboard or mouse input pauses the count. Sleep or restart loses them.
+IdleMinutes=5
+
+; ---- Paleblood Moon (optional skin, not in the default layout) -------
 ; North or South: which side of the moon is lit while it waxes
 Hemisphere=North
 
@@ -42,6 +52,22 @@ WhisperMinutes=15
 ; ---- Hunter Status ---------------------------------------------------
 ; Drive whose free space (GB) is shown as your Blood Vials
 VialDrive=C:
+; Bar sizes in pixels (the fill, not counting the frame).
+HealthWidth=340
+HealthHeight=8
+StaminaWidth=270
+StaminaHeight=5
+; Frame thickness around each fill. Match these to your frame image if you use
+; one (health-back.png / stamina-back.png), so the fill sits inside its opening.
+HealthPadX=2
+HealthPadY=2
+StaminaPadX=2
+StaminaPadY=2
+; The lights at the end of each bar. 1 = hide them.
+HideTipGlow=0
+; The item box beside the vials shows what is playing (Spotify, browsers...).
+; 1 = hide it and stop its small background helper.
+HideNowPlaying=0
 
 ; ---- Hunter's Dream launcher -----------------------------------------
 ; Name = large label, Note = small caption, Path = program, file, folder
