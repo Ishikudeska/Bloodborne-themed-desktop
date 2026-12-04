@@ -195,7 +195,7 @@ if (-not $SkipRainmeter) {
         Start-Sleep -Seconds 3
         & $RainmeterExe '!LoadLayout' 'Yharnam'
         Write-Info "Skins in $dest"
-        Write-Info 'Loaded layout: Hunter Status, Echoes, Hunter''s Dream, Hunter''s Clock, Whispers'
+        Write-Info 'Loaded layout: Blood Pool, Hunter Status, Echoes, Hunter''s Dream, Hunter''s Clock, Whispers'
     }
 }
 

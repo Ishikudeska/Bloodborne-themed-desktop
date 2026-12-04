@@ -48,7 +48,7 @@ command does) rather than from `windhawk\` in this repo.
 
 ## What you get
 
-**Taskbar.** Near-black iron, with a brass hairline along the top edge that fades toward the screen edges.
+**Taskbar.** Transparent, floating over the Blood Pool widget. To go back to solid dark iron without the pool, swap the `Iron` style constant for the gradient noted next to it.
 The running-app indicator is blood red, wider for the active window. All text uses the gothic *flesh and blood* typeface,
 and the Start button becomes a crescent-moon-and-blood-drop emblem. Thumbnails,
 tooltips, context menus, Alt+Tab, the volume popup and Task view all get the same dark panels with brass edges.
@@ -62,6 +62,7 @@ Jump lists, toasts and media controls are themed too.
 | --- | --- |
 | **Hunter Status** (top left) | A HUD-style readout. **Health** is free RAM, and an orange "rally" trail shows memory you just lost before it drains away. **Stamina** is CPU headroom. Each bar has a light at the end of the fill and a small light marking its maximum. **Blood Vials** (free GB on C:) and **Quicksilver** (GPU load) sit in tiles like the game's quick items. Beside them, the **item box** shows the cover and title of whatever is playing (Spotify, browsers, anything in the Windows volume flyout). Click it to play or pause, and scroll for next or previous. Hover over any item for an explanation. |
 | **Hunter's Dream** (right) | A launcher styled like an in-game menu: Byrgenwerth (Zen), Workshop (VS Code), Lantern (Terminal), Archives (Files), The Hunt (Steam), Choir (Spotify), Messengers (Discord). |
+| **Blood Pool** (behind the taskbar, all monitors) | A pool of blood whose surface moves with whatever is playing. Its 24 audio bands drive six wave layers, from long sub-bass swells to fast high-frequency ripples, with pointed crests on the short waves. Loud music adds cross-moving chop, kick drums drop wide splashes, and snares drop small ones. Waves can crest a little above the taskbar. With no sound it settles into a slow swell. Needs the Yharnam taskbar style, which makes the taskbar transparent. Settings are `PoolUpdateMs` (frame rate and CPU), `PoolStrength`, `PoolHeadroom` and `PoolLevel`. It adds well under 1% of total CPU on a modern PC. |
 | **Echoes** (top right) | **Blood Echoes** is your time at the desk: one echo per second while you're using the PC. 5 minutes without keyboard or mouse input pauses the count; sleep, restart or shutdown is death, and the echoes are lost. Middle-click to drop them yourself. **Insight** is hours since Windows started. |
 | **Hunter's Clock** (bottom left) | The time, a date line like *"Thursday, the Third of December"*, and the phase of the hunt: Daybreak, Evening, Night, then Blood Moon after 10 pm. |
 | **Whispers** (under the clock) | A quote from the game every 15 minutes. Click it for another. |

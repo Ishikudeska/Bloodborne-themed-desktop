@@ -40,6 +40,17 @@ Use24Hour=0
 ; keyboard or mouse input pauses the count. Sleep or restart loses them.
 IdleMinutes=5
 
+; ---- Blood Pool (behind the taskbar) ---------------------------------
+; Milliseconds between frames: 40 = 25 fps. Raise it (e.g. 60) to use less CPU,
+; lower it (33 = 30 fps) for smoother waves.
+PoolUpdateMs=40
+; How far waves may crest above the taskbar, in pixels.
+PoolHeadroom=18
+; Resting level of the surface, in pixels below the taskbar's top edge.
+PoolLevel=3
+; Wave strength: 1 = normal, 0.5 = calm, 2 = stormy.
+PoolStrength=1
+
 ; ---- Paleblood Moon (optional skin, not in the default layout) -------
 ; North or South: which side of the moon is lit while it waxes
 Hemisphere=North

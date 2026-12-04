@@ -16,7 +16,7 @@ $FlowExe       = Join-Path $env:LOCALAPPDATA 'FlowLauncher\Flow.Launcher.exe'
 $FlowData      = Join-Path $env:APPDATA 'FlowLauncher'
 $FlowSettings  = Join-Path $FlowData 'Settings\Settings.json'
 
-$YharnamConfigs = 'Status', 'Moon', 'Workshop', 'Echoes', 'Clock', 'Whispers'
+$YharnamConfigs = 'Pool', 'Status', 'Moon', 'Workshop', 'Echoes', 'Clock', 'Whispers'
 
 # Font file in fonts\ -> installed file name and registry display name.
 # Only files present in fonts\ are installed; the rest are listed so uninstall -Purge removes earlier installs.

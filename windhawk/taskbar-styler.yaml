@@ -41,9 +41,9 @@ controlStyles:
       - Visibility=Collapsed
   - target: Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator
     styles:
-      - Fill=$BloodDim
-      - Fill@ActiveRunningIndicator=$Blood
-      - Fill@RequestingAttentionRunningIndicator=$Brass
+      - Fill=$IndicatorIdle
+      - Fill@ActiveRunningIndicator=$IndicatorActive
+      - Fill@RequestingAttentionRunningIndicator=$Blood
       - Height=2
       - RadiusX=0
       - RadiusY=0
@@ -186,9 +186,13 @@ styleConstants:
   - ActiveTint=#2EB3242B
   - ActiveHoverTint=#40B3242B
   - AttentionTint=#33A8875A
-  - // Taskbar body - near-opaque dark iron, slightly warmer at the top.
-  - Iron=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#F2181213" Offset="0" /><GradientStop Color="#F7080606" Offset="1" /></LinearGradientBrush>
-  - // Top edge - a brass hairline that fades out toward both ends of the screen.
-  - BrassRule=<LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5"><GradientStop Color="#00A8875A" Offset="0" /><GradientStop Color="#B3A8875A" Offset="0.5" /><GradientStop Color="#00A8875A" Offset="1" /></LinearGradientBrush>
+  - // Taskbar body - transparent, so the Blood Pool widget behind it shows through.
+  - // Without the pool, use dark iron instead, i.e. Iron=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#F2181213" Offset="0" /><GradientStop Color="#F7080606" Offset="1" /></LinearGradientBrush>
+  - Iron=<SolidColorBrush Color="Transparent" />
+  - // Top edge - hidden, so it does not cut across the waves. For the old brass hairline use BrassRule=<LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5"><GradientStop Color="#00A8875A" Offset="0" /><GradientStop Color="#B3A8875A" Offset="0.5" /><GradientStop Color="#00A8875A" Offset="1" /></LinearGradientBrush>
+  - BrassRule=<SolidColorBrush Color="Transparent" />
+  - // Running-app indicators in brass, so they stand out against the blood.
+  - IndicatorIdle=#99A8875A
+  - IndicatorActive=#F0D2B072
   - // Flyouts, menus, tooltips, thumbnails, Alt+Tab.
   - Panel=<AcrylicBrush TintColor="#0E0A0A" TintOpacity="0.9" FallbackColor="#140F0F" />
